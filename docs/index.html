@@ -252,6 +252,7 @@ powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1</code></pre>
     btn.textContent = l === 'en' ? '中文' : 'EN';
   }
   btn.addEventListener('click', function () { apply(lang === 'zh' ? 'en' : 'zh'); });
+  if (/[?&]lang=en\b/.test(location.search)) { apply('en'); }
 </script>
 
 </body>
