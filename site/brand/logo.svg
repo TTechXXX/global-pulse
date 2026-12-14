@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="环球热点">
+  <rect width="512" height="512" rx="116" fill="#13191c"/>
+  <g fill="none" stroke="#2ce2e8" stroke-width="14">
+    <circle cx="256" cy="256" r="148"/>
+    <ellipse cx="256" cy="256" rx="148" ry="72"/>
+    <ellipse cx="256" cy="256" rx="148" ry="132"/>
+    <ellipse cx="256" cy="256" rx="66" ry="148"/>
+    <ellipse cx="256" cy="256" rx="148" ry="148"/>
+  </g>
+  <circle cx="306" cy="212" r="22" fill="#2ce2e8"/>
+</svg>

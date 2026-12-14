@@ -1,0 +1,51 @@
+﻿ERR: At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:208 char:64
++ ... ext = "模型调用 $($s.calls) 次 · $([int]$s.tokens | '{0:N0}' -f $_) tokens ...
++                                                    ~~~~~~~~~~~~~~
+Expressions are only allowed as the first element of a pipeline.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:522 char:64
++ ... ext = "模型调用 $($s.calls) 次 · $([int]$s.tokens | '{0:N0}' -f $_) tokens ...
++                                                    ~~~~~~~~~~~~~~
+Expressions are only allowed as the first element of a pipeline.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:633 char:1
++ Add-Type -AssemblyName System.Drawing
++ ~~~~~~~~
+Missing closing ')' after expression in 'if' statement.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:835 char:64
++ ... ext = "模型调用 $($s.calls) 次 · $([int]$s.tokens | '{0:N0}' -f $_) tokens ...
++                                                    ~~~~~~~~~~~~~~
+Expressions are only allowed as the first element of a pipeline.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:941 char:32
++ [void]$form.ShowDialog().Text) { # 环球热点 · 本地控制台：一个窗口管完「填 Key → 启动 → 生 ...
++                                ~
+Unexpected token '{' in expression or statement.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:941 char:31
++ [void]$form.ShowDialog().Text) { # 环球热点 · 本地控制台：一个窗口管完「填 Key → 启动 → 生 ...
++                               ~
+Missing closing ')' in expression.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:1148 char:64
++ ... ext = "模型调用 $($s.calls) 次 · $([int]$s.tokens | '{0:N0}' -f $_) tokens ...
++                                                    ~~~~~~~~~~~~~~
+Expressions are only allowed as the first element of a pipeline.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:1254 char:33
++ [void]$form.ShowDialog().Text } else { # 环球热点 · 本地控制台：一个窗口管完「填 Key →  ...
++                                 ~~~~
+Unexpected token 'else' in expression or statement.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:1461 char:64
++ ... ext = "模型调用 $($s.calls) 次 · $([int]$s.tokens | '{0:N0}' -f $_) tokens ...
++                                                    ~~~~~~~~~~~~~~
+Expressions are only allowed as the first element of a pipeline.
+
+At C:\Users\Administrator\Documents\deepseek-harness\default-workspace\global-pulse\local\run\console-probe.ps1:315 char:42
++ $names = $form.Controls | ForEach-Object { # 环球热点 · 本地控制台：一个窗口管完「填 Ke ...
++                                          ~
+Missing closing '}' in statement block or type definition.
+
+Not all parse errors were reported.  Correct the reported errors and try again.

@@ -1,0 +1,300 @@
+{
+  "groups": [
+    {
+      "key": "company",
+      "name": "国家与机构",
+      "blurb": "按国家、国际组织追踪它做了什么、局势怎么变"
+    },
+    {
+      "key": "field",
+      "name": "议题",
+      "blurb": "按议题深挖：冲突、关税、能源、气候、移民……"
+    },
+    {
+      "key": "genre",
+      "name": "报道体裁",
+      "blurb": "按体裁浏览：突发、调查、评论、政策、国际组织"
+    }
+  ],
+  "topics": [
+    {
+      "slug": "united-states",
+      "name": "美国",
+      "group": "company",
+      "entityId": "us",
+      "aliases": ["United States", "白宫"],
+      "definition": "美国联邦政府的决定与表态、国会立法与预算、选举与司法，以及它在各地区的军事、外交与贸易动作。"
+    },
+    {
+      "slug": "china",
+      "name": "中国",
+      "group": "company",
+      "entityId": "china",
+      "aliases": ["China"],
+      "definition": "中国政府的政策与外交表态、经济数据与产业政策，以及中国企业在海外的投资、贸易与科技动作。"
+    },
+    {
+      "slug": "russia",
+      "name": "俄罗斯",
+      "group": "company",
+      "entityId": "russia",
+      "aliases": ["Russia", "克里姆林宫"],
+      "definition": "克里姆林宫的军事与外交决定、对俄制裁与能源出口，以及俄罗斯国内的政治与经济变化。"
+    },
+    {
+      "slug": "ukraine",
+      "name": "乌克兰",
+      "group": "company",
+      "entityId": "ukraine",
+      "aliases": ["Ukraine", "基辅"],
+      "definition": "俄乌战场的态势与停火谈判、乌克兰的动员与重建，以及西方援助与安全保障安排。"
+    },
+    {
+      "slug": "israel",
+      "name": "以色列",
+      "group": "company",
+      "entityId": "israel",
+      "aliases": ["Israel"],
+      "definition": "以色列的军事行动与安全政策、与周边国家的关系，以及国内政治与司法争议。"
+    },
+    {
+      "slug": "palestine",
+      "name": "巴勒斯坦",
+      "group": "company",
+      "entityId": "palestine",
+      "aliases": ["Palestine", "加沙"],
+      "definition": "加沙与约旦河西岸的局势、人道状况与重建，以及巴勒斯坦各派别的政治安排。"
+    },
+    {
+      "slug": "iran",
+      "name": "伊朗",
+      "group": "company",
+      "entityId": "iran",
+      "aliases": ["Iran"],
+      "definition": "伊朗的核问题与对外关系、制裁与石油出口，以及国内政治与社会变化。"
+    },
+    {
+      "slug": "european-union",
+      "name": "欧盟",
+      "group": "company",
+      "entityId": "eu",
+      "aliases": ["European Union", "布鲁塞尔"],
+      "definition": "欧盟委员会与成员国的共同决定、对成员国与第三国的监管、贸易与气候政策，以及扩员与预算谈判。"
+    },
+    {
+      "slug": "united-nations",
+      "name": "联合国",
+      "group": "company",
+      "entityId": "un",
+      "aliases": ["United Nations", "安理会"],
+      "definition": "联合国安理会与大会的表决、人道机构的工作与呼吁，以及维和、制裁与气候谈判进程。"
+    },
+    {
+      "slug": "nato",
+      "name": "北约",
+      "group": "company",
+      "entityId": "nato",
+      "aliases": ["NATO"],
+      "definition": "北约的军备与扩员决定、成员国防务开支与联合演习，以及它与俄罗斯、中国的关系。"
+    },
+    {
+      "slug": "india",
+      "name": "印度",
+      "group": "company",
+      "entityId": "india",
+      "aliases": ["India"],
+      "definition": "印度的选举与联邦政治、经济增长与产业政策，以及它在中美之间、印度洋地区的外交与安全选择。"
+    },
+    {
+      "slug": "japan",
+      "name": "日本",
+      "group": "company",
+      "entityId": "japan",
+      "aliases": ["Japan"],
+      "definition": "日本的内阁与选举、货币政策与汇率、防务开支与周边安全，以及少子老龄化与能源政策。"
+    },
+    {
+      "slug": "united-kingdom",
+      "name": "英国",
+      "group": "company",
+      "entityId": "uk",
+      "aliases": ["United Kingdom", "UK"],
+      "definition": "英国政府的政策与财政、选举与地方政治，以及它在外交、国防与移民问题上的决定。"
+    },
+    {
+      "slug": "germany",
+      "name": "德国",
+      "group": "company",
+      "entityId": "germany",
+      "aliases": ["Germany"],
+      "definition": "德国的联合政府与选举、工业与能源转型、对乌克兰的援助与欧洲一体化立场。"
+    },
+    {
+      "slug": "france",
+      "name": "法国",
+      "group": "company",
+      "entityId": "france",
+      "aliases": ["France"],
+      "definition": "法国的总统与议会政治、预算与抗议、核能与欧洲防务主张，以及非洲与中东政策。"
+    },
+    {
+      "slug": "saudi-arabia",
+      "name": "沙特阿拉伯",
+      "group": "company",
+      "entityId": "saudi",
+      "aliases": ["Saudi Arabia"],
+      "definition": "沙特的石油产量与价格政策、经济转型投资、与以色列和伊朗的关系，以及国内改革。"
+    },
+    {
+      "slug": "turkey",
+      "name": "土耳其",
+      "group": "company",
+      "entityId": "turkey",
+      "aliases": ["Turkey", "Türkiye"],
+      "definition": "土耳其的选举与总统权力、通胀与货币政策，以及它在黑海、叙利亚与北约中的角色。"
+    },
+    {
+      "slug": "brazil",
+      "name": "巴西",
+      "group": "company",
+      "entityId": "brazil",
+      "aliases": ["Brazil"],
+      "definition": "巴西的政治与选举、亚马逊与气候政策、农产品出口与南方共同市场谈判。"
+    },
+    {
+      "slug": "south-africa",
+      "name": "南非",
+      "group": "company",
+      "entityId": "south-africa",
+      "aliases": ["South Africa"],
+      "definition": "南非的联合政府与经济困境、能源供应与矿业，以及它在金砖与非洲事务中的立场。"
+    },
+    {
+      "slug": "north-korea",
+      "name": "朝鲜",
+      "group": "company",
+      "entityId": "north-korea",
+      "aliases": ["North Korea", "DPRK"],
+      "definition": "朝鲜的导弹与核计划、与俄罗斯和中国的往来，以及半岛的军事紧张与外交动向。"
+    },
+    {
+      "slug": "war-and-conflict",
+      "name": "冲突与战争",
+      "group": "field",
+      "tags": ["军事冲突", "突发事件"],
+      "definition": "正在打的仗与正在发生的事：战线变化、空袭与停火、伤亡与撤离、军援与动员。"
+    },
+    {
+      "slug": "elections",
+      "name": "选举与政局",
+      "group": "field",
+      "tags": ["选举政局"],
+      "definition": "投票、组阁与权力交接：选举结果、公投、政权更替与政治危机。"
+    },
+    {
+      "slug": "tariffs-sanctions",
+      "name": "关税与制裁",
+      "group": "field",
+      "tags": ["制裁/关税"],
+      "definition": "用规则和清单互相施压：加征关税、出口管制、实体清单、金融制裁与反制。"
+    },
+    {
+      "slug": "energy",
+      "name": "能源与大宗商品",
+      "group": "field",
+      "tags": ["能源", "市场波动"],
+      "definition": "石油、天然气与电力的供应和价格，以及它们背后产油国的决定与基础设施中断。"
+    },
+    {
+      "slug": "climate-disasters",
+      "name": "气候与极端天气",
+      "group": "field",
+      "tags": ["气候/环境", "灾害事故"],
+      "definition": "洪水、山火、热浪与地震的现场与灾情，以及气候谈判、减排承诺与适应措施。"
+    },
+    {
+      "slug": "migration",
+      "name": "移民与难民",
+      "group": "field",
+      "tags": ["移民"],
+      "definition": "边境、遣返与庇护政策，难民潮的成因与安置，以及移民对接收国政治的影响。"
+    },
+    {
+      "slug": "global-economy",
+      "name": "全球经济与市场",
+      "group": "field",
+      "tags": ["经济数据", "市场波动"],
+      "definition": "增长、通胀、就业与利率：主要经济体的数据、央行决定与市场反应。"
+    },
+    {
+      "slug": "tech-and-chips",
+      "name": "科技与芯片",
+      "group": "field",
+      "tags": ["科技/前沿", "芯片"],
+      "definition": "算力与半导体的产能与管制、AI 与航天等前沿进展，以及技术竞争如何变成国家政策。"
+    },
+    {
+      "slug": "ai-governance",
+      "name": "AI 治理",
+      "group": "field",
+      "tags": ["AI治理"],
+      "definition": "各国怎么管 AI：立法与监管机构、模型安全评测、内容与版权规则、国际治理倡议。"
+    },
+    {
+      "slug": "public-health",
+      "name": "公共卫生",
+      "group": "field",
+      "tags": ["公共卫生"],
+      "definition": "疫情与传染病监测、疫苗与药物、卫生体系的资金与改革，以及跨境卫生合作。"
+    },
+    {
+      "slug": "arms-control",
+      "name": "军控与核问题",
+      "group": "field",
+      "tags": ["军控"],
+      "definition": "核与导弹项目、军控条约的存废、核查与谈判，以及扩散风险。"
+    },
+    {
+      "slug": "shipping-supply",
+      "name": "航运与供应链",
+      "group": "field",
+      "tags": ["航运", "供应链"],
+      "definition": "海峡与运河的通航、港口与船运价格、关键矿产与零部件的供应中断。"
+    },
+    {
+      "slug": "breaking",
+      "name": "突发与现场",
+      "group": "genre",
+      "tags": ["突发事件"],
+      "definition": "刚发生、还在变化的事：袭击、事故、灾害与军事行动的即时报道。"
+    },
+    {
+      "slug": "investigations",
+      "name": "调查报道",
+      "group": "genre",
+      "tags": ["调查报道"],
+      "definition": "记者自己挖出来的事实：文件、访谈、数据核对与现场走访。"
+    },
+    {
+      "slug": "opinions",
+      "name": "评论观点",
+      "group": "genre",
+      "tags": ["评论/观点"],
+      "definition": "社论、专栏与访谈：作者的解释、判断与预测。"
+    },
+    {
+      "slug": "policy-and-courts",
+      "name": "政策与判决",
+      "group": "genre",
+      "tags": ["政策决定", "司法判决"],
+      "definition": "落到条文与裁决上的决定：立法、行政令、监管规则与法院判决。"
+    },
+    {
+      "slug": "institutions",
+      "name": "国际组织",
+      "group": "genre",
+      "tags": ["国际组织"],
+      "definition": "联合国、欧盟、世贸、IMF 等多边机构的会议、表决、报告与救援行动。"
+    }
+  ]
+}

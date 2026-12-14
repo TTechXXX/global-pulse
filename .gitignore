@@ -1,0 +1,45 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.cache/
+.DS_Store
+.data/
+
+# Web production build
+apps/web/build/
+apps/web/.react-router/
+
+# Font package unpacked to regenerate the report nameplates (docs/customize.md)
+package/
+fontsource-noto-sans-sc-*.tgz
+
+# ===== 本机私有：VPN 节点、运行时缓存、机器路径 =====
+# 你自己的节点配置永远不会进仓库；模板是 tools/vpn/config.example.yaml。
+tools/vpn/config.yaml
+tools/vpn/config.local.yaml
+tools/vpn/providers/
+tools/vpn/cache.db
+tools/vpn/cache.db.*
+tools/vpn/*.dat
+tools/vpn/*.metadb
+tools/vpn/mihomo.exe
+tools/vpn/mihomo*.zip
+tools/vpn/*.log
+
+# 每个组件解出来的二进制/安装目录（安装脚本会重新下）
+tools/node/
+tools/pgsql/
+tools/ollama/
+
+# 安装脚本写的机器路径（每台机器不同）
+ops/paths.ps1
+deploy/cache/
+deploy/install.log
+
+# 安装脚本默认的数据目录（数据库、模型、日志）
+.runtime/
+
+# 安装脚本默认的数据目录（数据库、模型、日志）
+.runtime/

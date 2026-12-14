@@ -1,0 +1,29 @@
+{
+  "site": "http://127.0.0.1:3000",
+  "apiPort": 3001,
+  "webPort": 3000,
+  "papersPerRun": 60,
+  "sources": [
+    "rss-bbc-world",
+    "rss-un-news",
+    "rss-whitehouse",
+    "rss-ec-presscorner",
+    "rss-aljazeera",
+    "rss-guardian-world",
+    "rss-nyt-world",
+    "rss-scmp",
+    "rss-dw-world",
+    "rss-france24-en",
+    "rss-africanews",
+    "rss-cna-asia"
+  ],
+  "postgres": {
+    "bin": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\.tools\\pgsql\\bin",
+    "data": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\.tools\\pgdata",
+    "port": 5433,
+    "database": "globalpulse",
+    "user": "postgres"
+  },
+  "node": "C:\\Users\\Administrator\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "npm": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\.tools\\bin\\npm.cmd"
+}

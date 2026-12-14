@@ -1,0 +1,2 @@
+{"level":30,"time":1794661879908,"pid":15912,"hostname":"WIN-RJ36I71032","msg":"Server listening at http://127.0.0.1:3001"}
+{"level":"warn","msg":"alert (not sent: FEISHU_INTERNAL_ENABLED is off)","title":"🔴 后台处理服务停了，网站不会出现新内容（已持续 5 小时 25 分钟）","lines":["影响：新内容的采集、处理、推送和日报全部暂停，网站停在旧内容上","会自己好吗：系统自动重启没有成功","你需要：把这条发给 AI 排查重启"]}

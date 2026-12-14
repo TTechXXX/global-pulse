@@ -1,0 +1,98 @@
+mixed-port: 7891
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+external-controller: 127.0.0.1:9091
+secret: change-me-local-only   # 只给本机的控制面板用，随便改
+profile:
+  store-selected: true
+  store-fake-ip: true
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+      - 443
+      - 8443
+    QUIC:
+      ports:
+      - 443
+      - 8443
+dns:
+  enable: true
+  listen: 127.0.0.1:1054
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - https://doh.pub/dns-query
+  direct-nameserver:
+  - https://doh.pub/dns-query
+  nameserver:
+  - https://1.1.1.1/dns-query
+  - https://dns.google/dns-query
+  - https://doh.pub/dns-query
+tun:
+  enable: false
+  stack: gvisor
+  dns-hijack:
+  - any:53
+  - tcp://any:53
+  auto-route: true
+  auto-detect-interface: true
+  mtu: 1400
+# ===================== 节点：私有内容，只放在 config.yaml，不要提交 =====================
+# 这个文件（config.example.yaml）会进 Git；你自己的 config.yaml / config.local.yaml 已被 .gitignore 排除。
+#
+# 两种写法，任选一种（也能混用）：
+#
+# A. 直接列节点（把订阅里的 proxies: 段整段贴进来）：
+# proxies:
+#   - { name: "我的节点-1", type: ss, server: 1.2.3.4, port: 443, cipher: aes-256-gcm, password: "xxx", udp: true }
+#
+# B. 用订阅（推荐，节点多时省事，mihomo 会自己更新）：
+# proxy-providers:
+#   my-sub:
+#     type: http
+#     url: "https://你的订阅地址"
+#     interval: 3600
+#     path: ./providers/my-sub.yaml
+#     health-check: { enable: true, url: https://www.gstatic.com/generate_204, interval: 300 }
+proxies: []
+
+proxy-groups:
+  # 采集程序走的就是这个组（EGRESS_PROXY_URL 指向 mixed-port，最终由这张表决定去哪个节点）。
+  - name: PROXY
+    type: select
+    proxies:
+      - DIRECT
+    # 用上面的订阅时，把 proxies: [DIRECT] 换成：
+    # use:
+    #   - my-sub
+
+rules:
+  # 本地、内网、国内直连；其余交给 PROXY（现在是 DIRECT，填了节点才会真的出网）。
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
