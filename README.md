@@ -12,54 +12,39 @@
 
 <p align="center">
   <b>打开就是一颗地球。谁在出事，红点落在哪。</b><br>
-  47 个公开信源，本地 9B 模型写中文，七天一归档，周一出自周报，满月出月报
+  47 个公开信源 · 本地 9B 模型写中文 · 七天归档 · 周一出自周报 · 满月出月报
 </p>
 
 <p align="center">
-  <a href="#一条命令装完">装起来</a> ·
-  <a href="#它长什么样">它长什么样</a> ·
-  <a href="#它是怎么工作的">它是怎么工作的</a> ·
-  <a href="#数据怎么活">数据怎么活</a> ·
-  <a href="docs/运行手册.md">运行手册</a>
+  <a href="#它是什么">它是什么</a> ·
+  <a href="#长什么样">长什么样</a> ·
+  <a href="#装">装</a> ·
+  <a href="#每天在跑什么">每天在跑什么</a> ·
+  <a href="#已知的问题">已知的问题</a> ·
+  <a href="#english">English</a>
 </p>
 
-## 它长什么样
+## 它是什么
 
-首页没有信息流，没有侧栏，也没有登录框，整页一颗白底地球。左上角一行小字写着库里现在多少条、覆盖多少个国家。红点按国家堆，稿子多的国家点更大。拖着能转，滚轮能缩，点开一个国家，右边滑出抽屉，是它这两天的热点，每条后面跟着原文链接。
+一个跑在自己电脑上的新闻看板。首页没有列表，只有一颗地球，红点按国家堆，稿子多的国家点更大。
+
+它只抓 47 个我挑过的源，不做推荐算法，没有账号体系。中文标题和摘要由一个 9B 的小模型在本地生成，稿子不出这台机器。
+
+范围上有取舍：能拿到的是公开信源，不是全网；能写清的是「哪儿出了什么事」，不是深度分析。要更深的判断，这活儿得交给更大的模型，或者人。
+
+## 长什么样
+
+首页整页就是那颗地球，没有侧栏也没有登录框。左上角一行小字写着库里现在多少条、覆盖多少个国家。拖着能转，滚轮能缩。
 
 ![地球首页](docs/地球首页.png)
 
-右上角四样东西：时间窗（今天 / 近两天 / 本周）、新闻流、对话、齿轮。想换方向直接跟它说，说「今天看金融」，地球和抽屉一起切到金融；说「只看科技」，红点就剩科技那一片。
+点开一个国家，右边滑出这个国家最近的稿子，每条带时间、来源、方向、中文标题、一句摘要，和原文链接。
 
-周报周一早上出，月报每月 1 号出。报告里的条数、国家排名和每一条链接都是程序从库里拼的，模型只写判断和把事串起来，引用处标 `[n]`，点过去是原文。
+右上角四样东西：时间窗（今天 / 近两天 / 本周）、新闻流、对话、齿轮。想换方向直接跟它说。说「今天看金融」，地球和抽屉一起切到金融；说「只看科技」，红点就剩科技那一片。
 
-## 它是怎么工作的
+## 装
 
-```
-47 个信源 ──▶ 采集入库 ──▶ 本地 qwen3.5:9b 译写 ──▶ 地球红点 / 抽屉 / 对话
-                          │
-            7 天归档 ──▶ 周一自动周报 ──▶ 月满 28 天出月报
-```
-
-**采集** 47 个源，政府公告、通讯社、公共广播、区域媒体都有，RSS、列表页、JSON 三种都吃。清单存在库里，加源减源在后台改，不用动代码。抓不到的源跳过，不会卡住整轮。
-
-**中文处理** 每 8 篇一批交给本地模型，产出中文标题、一句摘要、方向、国家。不联网，不花钱，也不上传。
-
-**呈现** 按国家坐标聚到地球上。对话走两遍：先让它规划关键词、方向和时窗，再拿库里真命中的稿子让它写两句。这样它编不出数字。
-
-你会得到的东西不多，就这几样：
-
-- 一颗能拖能转能点的三维地球，白底，真地球贴图，红点按稿量大小，外面套一圈脉冲
-- 按国家、方向、时窗筛的热点流，每条带中文标题、一句摘要、来源、时间、原文链接
-- 能和模型说话。「欧洲那边怎么了」「只看科技」都认，条数和事件来自库里真数据
-- 周报和月报。周报按北京时间的自然周算，周一到下周一；月报要那个月攒够 28 天归档才出，不够就跳过
-- 七天生命周期。满七天的稿子压成快照进 `archive_articles`，正文从主表删掉，库不会一直胖下去
-
-模型、数据库、采集器都在本机。除了出门抓信源，没有数据离开这台机器。
-
-## 一条命令装完
-
-Windows 10/11，普通用户权限就够，不注册 Windows 服务：
+Windows 10/11，普通用户权限就够，不注册 Windows 服务。
 
 ```powershell
 git clone https://github.com/TTechXXX/global-pulse.git
@@ -67,7 +52,7 @@ cd global-pulse
 powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1
 ```
 
-脚本按顺序干这九件事，中途不用你点：
+脚本按顺序做完九件事，中间不用你点：
 
 | 步骤 | 做什么 |
 | --- | --- |
@@ -81,15 +66,13 @@ powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1
 | 8 | `npm ci` + 前端构建 + 数据库迁移 + 写 `ops\paths.ps1` |
 | 9 | 注册计划任务（登录自启、每 30 分钟刷新）→ 启动 → 自检接口 |
 
-装完打开 <http://127.0.0.1:3000/>。
+装完打开 <http://127.0.0.1:3000/>。启动、停止、看状态分别是 `ops\start.ps1`、`ops\stop.ps1`、`ops\status.ps1`。
 
-启动、停止、看状态分别是 `ops\start.ps1`、`ops\stop.ps1`、`ops\status.ps1`。
-
-想拷到没网的机器上装，把 `node-v24-*.zip`、`postgresql-*.exe`、`OllamaSetup.exe` 丢进 `deploy\cache\`，脚本先找本地文件，找不到才联网。`deploy\cache\` 同样不进仓库。
+想把安装包带着走，把 `node-v24-*.zip`、`postgresql-*.exe`、`OllamaSetup.exe` 丢进 `deploy\cache\`，脚本先找本地文件，找不到才联网。`deploy\cache\` 不进仓库。
 
 其余开关：`-SkipModel`（不拉模型）、`-SkipDownloads`（只认本地包）、`-DataDir D:\gpdata`（数据库和模型放数据盘）、`-NoTasks`（不注册计划任务）、`-SkipInstall`（只体检不装）、`-Force`（重写 `ops\paths.ps1`）。
 
-## 数据怎么活
+## 每天在跑什么
 
 | 时机 | 动作 | 落在哪 |
 | --- | --- | --- |
@@ -100,6 +83,8 @@ powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1
 
 快照只留标题、中文标题、一句摘要、方向、国家、原文链接，正文和图片不归档。报告存在 `pulse_reports` 里，`kind + period_start` 唯一，同一期重算就是覆盖，页面在 `/reports`。
 
+报告里的条数、国家排名和每一条链接都由程序从库里拼。模型只写判断和把事串起来，引用处标 `[n]` 指回原文。这是故意的：数字和链接不交给模型，它就没机会编。
+
 想手动补一期：
 
 ```powershell
@@ -108,23 +93,23 @@ node --env-file=.env scripts\report.ts --kind monthly --force
 node --env-file=.env scripts\maintain.ts --dry      # 只报数，不动数据
 ```
 
-## 本地 9B 模型怎么被调好用的
+## 小模型怎么调
 
-小模型不是不能干活，是要按它的脾气喂。
+9B 的模型不是不能干活，是要按它的脾气喂。踩过的几处：
 
-qwen3.5 默认开着 thinking，走 Ollama 的 `/v1` 时 `chat_template_kwargs.enable_thinking=false` 不生效，token 全烧在 reasoning 里，`content` 回来是空的。只能发 `reasoning_effort: "none"`，`.env` 里的 `LLM_EXTRA_JSON` 就是干这个的。
+qwen3.5 默认开着 thinking。走 Ollama 的 `/v1` 时 `chat_template_kwargs.enable_thinking=false` 不生效，token 全烧在 reasoning 里，`content` 回来是空的。得发 `reasoning_effort: "none"`，`.env` 里的 `LLM_EXTRA_JSON` 就是干这个的。
 
 要 JSON 就包一层。直接让它输出数组，它常常只回一个对象；统一用 `response_format: json_object`，外面套 `{"items":[...]}`，才稳定。
 
-一次八篇，别贪。批次一大就容易串行漏项。
+一次八篇。批次一大就容易串行漏项，宁可多跑几轮。
 
-对话分两遍走，第一遍只让它规划关键词、方向、时窗，第二遍拿库里真实命中的结果让它写一两句话。数字和链接不交给模型：报告里的「共 N 条」「前八国家」，还有每一条 URL，都是程序拼的。
+对话分两遍走：第一遍只让它规划关键词、方向、时窗，第二遍拿库里真实命中的稿子让它写一两句话。
 
-## 三维地球是怎么做的
+## 地球是怎么做的
 
-用的是 [globe.gl](https://github.com/vasturiano/globe.gl)（底层 three-globe），贴图放本地，`earth-blue-marble.jpg` 加 `earth-topology.png`，白底，不开大气光圈，红点用 points 图层，外面套 rings 做脉冲。
+用 [globe.gl](https://github.com/vasturiano/globe.gl)（底层 three-globe），贴图放本地，`earth-blue-marble.jpg` 加 `earth-topology.png`，白底，不开大气光圈，红点用 points 图层，外面套 rings 做脉冲。
 
-踩过的坑都记在 [运行手册](docs/运行手册.md) 里，这里挑三条：
+三个坑，都记在 [运行手册](docs/运行手册.md) 里：
 
 - 顶层 `import "globe.gl"` 会让服务端渲染直接挂（`window is not defined`），必须动态 `await import`。
 - 别让 React 管 globe 容器的子节点，否则 `removeChild` 崩。给它一个专属空 div，独占绑定。
@@ -137,6 +122,7 @@ qwen3.5 默认开着 thinking，走 Ollama 的 `/v1` 时 `chat_template_kwargs.e
 | 键 | 说明 |
 | --- | --- |
 | `DATABASE_URL` | `postgres://postgres@127.0.0.1:5433/globalpulse` |
+| `EGRESS_PROXY_URL` | 采集统一出口，可选，留空则直连 |
 | `LLM_BASE_URL` / `LLM_MODEL` | 默认 `http://127.0.0.1:11434/v1` + `qwen3.5:9b`；换更大模型只改这里 |
 | `LLM_EXTRA_JSON` | `{"reasoning_effort":"none"}`，别删 |
 | `ADMIN_PASSWORD` | 后台 `/admin` 的密码，安装时随机生成并打印出来 |
@@ -156,17 +142,46 @@ docs/           运行手册、架构、部署、精选与校准
 
 技术栈：Node.js 24 · TypeScript · React Router（SSR）· Fastify · PostgreSQL 17 · pg-boss · Tailwind · globe.gl · Ollama。
 
-## 它和 AIHOT 的关系
+## 跟 AIHOT 的关系
 
 引擎是 [数字生命卡兹克](https://github.com/KKKKhazix/AIHOT) 开源的 AIHOT（MIT），采集、精选、聚簇、报告、后台都是它写的。我在上面加了三件事：三维地球首页，七天生命周期加自动周报月报，模型全本地跑。部署也收成了一条命令。
 
-## 说在前面
+## 已知的问题
 
-- 这是个人项目，不是商业产品。9B 模型做中文改写和归类够用，长文深度分析偏弱。要更强的换掉 `.env` 里的模型就行。
-- 正文抓取还是短板。不少站点只给标题和 RSS 摘要，摘要就薄一些；想厚一点得给反爬站点加渲染兜底。
-- 方向标签固定八类：地缘冲突、政治外交、经济金融、科技AI、能源气候、社会民生、公共卫生、其他。想更细得扩标签表。
-- 月报要靠归档天数，头一个月大概率没内容。
+- 正文抓取。不少站点只给标题和 RSS 摘要，摘要就薄。要更厚得给反爬站点加渲染兜底，这块没做。
+- 9B 模型。中文改写和归类够用，长文分析偏弱。换模型的成本是改 `.env` 两行，代价是内存和显存。
+- 方向标签固定八类：地缘冲突、政治外交、经济金融、科技AI、能源气候、社会民生、公共卫生、其他。想更细要扩标签表，代码里写死的地方不多，但要改数据库。
+- 月报头一个月大概率是空的，它得那个月攒够 28 天归档。
+- 只有 Windows 一键脚本。其余部分是跨平台的，Linux 和 macOS 得照运行手册手动装。
 
 ## 许可
 
 代码是 [MIT](LICENSE)，上游版权归属数字生命卡兹克。别用 AIHOT 的名字和 Logo，换个自己的名字，它就是你的站。
+
+---
+
+<h2 id="english">English</h2>
+
+A news desk that runs on your own machine. The home page is not a list, it is a globe: each country gets a red dot, sized by how many stories it has. Click a country and a drawer slides out with that country's latest items, each carrying a link to the source.
+
+It reads 47 hand-picked public feeds. No recommender, no accounts. Chinese titles and one-line summaries are written by a 9B model running on the same box; nothing leaves it.
+
+What it is not: a crawler of the whole internet, or an analyst. It tells you where something happened, not why it matters.
+
+**Install (Windows 10/11, no admin rights):**
+
+```powershell
+git clone https://github.com/TTechXXX/global-pulse.git
+cd global-pulse
+powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1
+```
+
+The script handles Node 24, PostgreSQL (extracted to a portable folder if missing), the network component used for fetching, Ollama, the `qwen3.5:9b` model, the database, the web build and two scheduled tasks. Then open <http://127.0.0.1:3000/>.
+
+**What runs every day:** collect every 30 minutes; at the end of each refresh, articles older than seven days are compressed into snapshots and dropped from the main table; a weekly report on Monday, a monthly report on the 1st, skipped unless that month has 28+ days of archived data. Counts, country rankings and every URL in a report are assembled by code from real rows. The model only writes the connective prose and marks citations as `[n]`.
+
+**Known limits:** full-text extraction is weak on sites that publish only titles and RSS summaries; a 9B model is fine for rewriting and tagging, thin on analysis; the eight topic labels are hard-coded; the one-command installer exists only for Windows.
+
+**Pull the 9B model into shape:** it has to be fed to its taste. qwen3.5 keeps thinking on by default, and through Ollama's `/v1` the usual `chat_template_kwargs` switch does nothing — tokens burn in reasoning and `content` comes back empty, so send `reasoning_effort: "none"`. Ask for JSON and it returns a single object; wrap it as `{"items":[...]}` with `response_format: json_object`. Eight articles per batch, not more. For chat, plan first, then let it write one or two sentences over rows the database actually returned.
+
+Engine © 数字生命卡兹克 / [AIHOT](https://github.com/KKKKhazix/AIHOT), MIT. License: [MIT](LICENSE).

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>环球热点 Global Pulse · 以三维地球为首页的新闻热点台</title>
-<meta name="description" content="环球热点是一个跑在自己电脑上的新闻热点台：抓取 47 个公开信源，用本地 9B 模型写中文标题和摘要，热点按国家落在三维地球上。七天一归档，周一出自周报，满月出月报。">
+<meta name="description" content="环球热点是一个跑在自己电脑上的新闻台：抓取 47 个公开信源，用本地 9B 模型写中文标题和摘要，热点按国家落在三维地球上。七天一归档，周一出自周报，满月出月报。">
 <meta property="og:title" content="环球热点 Global Pulse">
 <meta property="og:description" content="打开就是一颗地球。谁在出事，红点落在哪。">
 <meta property="og:image" content="assets/banner-global-pulse.png">
@@ -17,72 +17,51 @@
     --line: #e8ecee;
     --accent: #176075;
     --red: #e0362b;
-    --bg: #ffffff;
-    --soft: #f8fafb;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
+    margin: 0; background: #fff; color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
-    font-size: 16px;
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
+    font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased;
   }
   .wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
-
   .mono {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 11px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--muted);
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
   }
-  .dot {
-    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--red); margin-right: 9px; vertical-align: 1px;
-  }
+  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 9px; vertical-align: 1px; }
 
-  header {
-    border-bottom: 1px solid var(--line);
-    position: sticky; top: 0; background: rgba(255,255,255,.92);
-    backdrop-filter: saturate(180%) blur(8px); z-index: 10;
-  }
+  header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(8px); z-index: 10; }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .02em; }
   .brand svg { display: block; }
-  nav { display: flex; gap: 22px; }
+  nav { display: flex; align-items: center; gap: 22px; }
   nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
   nav a:hover { color: var(--ink); }
-  @media (max-width: 720px) { nav { display: none; } }
-
-  .hero { padding: 88px 0 64px; }
-  .hero h1 {
-    font-size: clamp(30px, 5.2vw, 54px);
-    line-height: 1.18; letter-spacing: -.02em; margin: 22px 0 0; font-weight: 650;
+  .lang {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font-size: 12px; padding: 4px 10px; border-radius: 2px; cursor: pointer;
+    font-family: inherit; letter-spacing: .06em;
   }
+  .lang:hover { color: var(--ink); border-color: var(--ink); }
+  @media (max-width: 760px) { nav a { display: none; } }
+
+  .hero { padding: 92px 0 68px; }
+  .hero h1 { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.18; letter-spacing: -.02em; margin: 22px 0 0; font-weight: 650; }
   .hero p.lead { margin: 22px 0 0; max-width: 660px; font-size: 17px; color: #3b4750; }
   .stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
   .stat b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
   .stat span { font-size: 12px; color: var(--muted); }
 
   .btnrow { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    padding: 11px 20px; border: 1px solid var(--ink); color: var(--ink);
-    font-size: 14px; border-radius: 2px; transition: .18s;
-  }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 11px 20px; border: 1px solid var(--ink); color: var(--ink); font-size: 14px; border-radius: 2px; transition: .18s; }
   .btn:hover { background: var(--ink); color: #fff; }
   .btn.ghost { border-color: var(--line); color: var(--muted); }
-  .btn.ghost:hover { background: var(--soft); color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { background: #f8fafb; color: var(--ink); border-color: var(--line); }
 
   figure { margin: 0; }
-  .shot {
-    border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
-    background: var(--soft); display: block; width: 100%;
-  }
+  .shot { border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: #f8fafb; display: block; width: 100%; }
   .shot img { display: block; width: 100%; height: auto; }
   .shot.tall img { max-height: 620px; object-fit: cover; object-position: top center; }
   figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
@@ -96,13 +75,8 @@
   ul.plain li:last-child { border-bottom: 0; }
   ul.plain b { font-weight: 600; }
 
-  pre {
-    background: var(--soft); border: 1px solid var(--line); border-radius: 3px;
-    padding: 18px 20px; overflow-x: auto; margin: 24px 0 0;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px; line-height: 1.7; color: #22303a;
-  }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--soft); padding: 1px 5px; border-radius: 2px; }
+  pre { background: #f8fafb; border: 1px solid var(--line); border-radius: 3px; padding: 18px 20px; overflow-x: auto; margin: 24px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; color: #22303a; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: #f8fafb; padding: 1px 5px; border-radius: 2px; }
   pre code { background: none; padding: 0; }
 
   .limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 36px; }
@@ -125,13 +99,14 @@
         <circle cx="16" cy="16" r="13" fill="none" stroke="#176075" stroke-width="1.3"/>
         <circle cx="21" cy="11" r="2.6" fill="#e0362b"/>
       </svg>
-      环球热点
+      <span data-en="Global Pulse">环球热点</span>
     </div>
     <nav>
-      <a href="#look">它长什么样</a>
-      <a href="#how">怎么工作</a>
-      <a href="#install">装起来</a>
+      <a href="#look" data-en="Look">它长什么样</a>
+      <a href="#how" data-en="How">怎么工作</a>
+      <a href="#install" data-en="Install">装起来</a>
       <a href="https://github.com/TTechXXX/global-pulse">GitHub</a>
+      <button class="lang" id="langBtn" type="button">EN</button>
     </nav>
   </div>
 </header>
@@ -139,44 +114,40 @@
 <main>
 
   <div class="wrap hero">
-    <div class="mono"><span class="dot"></span>Global Pulse · 自建新闻热点台</div>
-    <h1>打开就是一颗地球。<br>谁在出事，红点落在哪。</h1>
-    <p class="lead">
-      抓取 47 个公开信源，抓回来的稿子交给本地一个 9B 模型写中文标题和摘要，
-      再按国家聚到三维地球上。七天一归档，周一自动出周报，满月出月报。
-      整套东西跑在你自己的电脑上，稿子和模型都不出这台机器。
+    <div class="mono"><span class="dot"></span><span data-en="A news desk you host yourself">Global Pulse · 自建新闻热点台</span></div>
+    <h1 data-en="Open it and you get a globe.<br>Red dots sit where things happen.">打开就是一颗地球。<br>谁在出事，红点落在哪。</h1>
+    <p class="lead" data-en="It reads 47 public feeds, hands each item to a 9B model running on the same machine for a Chinese title and one-line summary, then puts the dots on a 3D earth by country. Articles are archived after seven days, a weekly report lands on Monday, a monthly one after a full 28 days. Everything runs on your own box; the items and the model never leave it.">
+      抓取 47 个公开信源，回来的稿子交给本地一个 9B 模型写中文标题和摘要，再按国家聚到三维地球上。七天一归档，周一自动出周报，满月出月报。整套东西跑在你自己的电脑上，稿子和模型都不出这台机器。
     </p>
 
     <div class="stats">
-      <div class="stat"><b>47</b><span>公开信源</span></div>
-      <div class="stat"><b>8</b><span>方向标签</span></div>
-      <div class="stat"><b>7 天</b><span>数据生命周期</span></div>
-      <div class="stat"><b>9B</b><span>本地模型 qwen3.5</span></div>
+      <div class="stat"><b>47</b><span data-en="public feeds">公开信源</span></div>
+      <div class="stat"><b>8</b><span data-en="topic labels">方向标签</span></div>
+      <div class="stat"><b>7 天</b><span data-en="retention window">数据生命周期</span></div>
+      <div class="stat"><b>9B</b><span data-en="local model, qwen3.5">本地模型 qwen3.5</span></div>
     </div>
 
     <div class="btnrow">
-      <a class="btn" href="https://github.com/TTechXXX/global-pulse">看源码 / 取用</a>
-      <a class="btn ghost" href="#install">怎么装</a>
-      <a class="btn ghost" href="https://github.com/TTechXXX/global-pulse/blob/main/docs/运行手册.md">运行手册</a>
+      <a class="btn" href="https://github.com/TTechXXX/global-pulse" data-en="Source / clone">看源码 / 取用</a>
+      <a class="btn ghost" href="#install" data-en="How to install">怎么装</a>
+      <a class="btn ghost" href="https://github.com/TTechXXX/global-pulse/blob/main/docs/运行手册.md" data-en="Ops manual">运行手册</a>
     </div>
   </div>
 
   <section id="look">
     <div class="wrap">
-      <div class="mono">01 — 它长什么样</div>
-      <h2>首页没有信息流，就一颗地球</h2>
-      <p class="intro">
-        没有侧栏，没有登录框，整页一颗白底地球。左上角一行小字写着库里现在多少条、覆盖多少个国家。
-        红点按国家堆，稿子多的国家点更大。拖着能转，滚轮能缩；点开一个国家，右边滑出抽屉，
-        是这个国家这两天的热点，每条后面跟着原文链接。
+      <div class="mono" data-en="01 — What it looks like">01 — 它长什么样</div>
+      <h2 data-en="No feed on the home page. Just a globe.">首页没有信息流，就一颗地球</h2>
+      <p class="intro" data-en="No sidebar, no login box, one globe on white. A small line at the top left says how many items are stored and how many countries they cover. Dots stack by country; the busier a country, the bigger its dot. Drag to spin, scroll to zoom. Click a country and a drawer slides out with its recent items, each carrying a link to the source.">
+        没有侧栏，没有登录框，整页一颗白底地球。左上角一行小字写着库里现在多少条、覆盖多少个国家。红点按国家堆，稿子多的国家点更大。拖着能转，滚轮能缩；点开一个国家，右边滑出抽屉，是这个国家这两天的热点，每条后面跟着原文链接。
       </p>
 
       <figure style="margin-top:40px">
         <a class="shot tall" href="地球首页.png"><img src="地球首页.png" alt="环球热点首页：白底三维地球，红点落在各个国家"></a>
-        <figcaption>首页。截图来自作者本机，604 条热点、68 个国家、近 48 小时。</figcaption>
+        <figcaption data-en="Home page. Shot on the author's machine: 604 items, 68 countries, last 48 hours.">首页。截图来自作者本机，604 条热点、68 个国家、近 48 小时。</figcaption>
       </figure>
 
-      <p class="intro" style="margin-top:34px">
+      <p class="intro" style="margin-top:34px" data-en="Top right has four things: time window (today / two days / this week), the feed, chat, and settings. You can just say what you want. Say show me finance today and both the globe and the drawer turn to finance. Say only tech and the dots thin out to tech.">
         右上角四样东西：时间窗（今天 / 近两天 / 本周）、新闻流、对话、齿轮。
         想换方向直接跟它说，说「今天看金融」，地球和抽屉一起切到金融；说「只看科技」，红点就只剩科技那一片。
       </p>
@@ -185,34 +156,34 @@
 
   <section id="how">
     <div class="wrap">
-      <div class="mono">02 — 怎么工作</div>
-      <h2>采集、翻译、呈现，全在本机</h2>
-      <p class="intro">
+      <div class="mono" data-en="02 — How it works">02 — 怎么工作</div>
+      <h2 data-en="Collect, translate, show. All local.">采集、翻译、呈现，全在本机</h2>
+      <p class="intro" data-en="The engine is AIHOT by 数字生命卡兹克 (MIT): collection, selection, clustering, reports, admin. This project adds a globe home page, a seven-day lifecycle with automatic weekly and monthly reports, and a model that runs entirely on your machine.">
         引擎来自数字生命卡兹克开源的 AIHOT（MIT），采集、精选、聚簇、报告、后台都是它的。
         这个项目在上面加了三件事：三维地球首页、七天生命周期加自动周报月报、模型全本地跑。
       </p>
 
       <ul class="plain">
-        <li><b>采集</b> · 47 个源，政府公告、通讯社、公共广播、区域媒体都有，RSS、列表页、JSON 三种都吃。信源清单存在库里，加减源在后台改，不用动代码。抓不到的源跳过，不重试到卡住。</li>
-        <li><b>中文处理</b> · 每 8 篇一批交给本地模型，产出中文标题、一句摘要、方向标签、国家。不联网，不花钱。</li>
-        <li><b>呈现</b> · 按国家坐标聚到地球上。对话走两遍：先让它规划关键词、方向和时窗，再拿库里真命中的稿子让它写两句，所以它编不出数字。</li>
-        <li><b>归档</b> · 满七天的稿子压成快照，正文从主表删掉；周一按上一周拼周报，每月 1 号拼月报。</li>
+        <li data-en="<b>Collect</b> · 47 feeds: government notices, wire services, public broadcasters, regional outlets. RSS, list pages and JSON all work. The list lives in the database, so adding or dropping a source is a UI action, not a code change. Sources that fail are skipped instead of stalling the round."><b>采集</b> · 47 个源，政府公告、通讯社、公共广播、区域媒体都有，RSS、列表页、JSON 三种都吃。信源清单存在库里，加减源在后台改，不用动代码。抓不到的源跳过，不重试到卡住。</li>
+        <li data-en="<b>Chinese pass</b> · Eight items per batch go to the local model, which returns a Chinese title, a one-line summary, a topic label and a country. No network, no API bill."><b>中文处理</b> · 每 8 篇一批交给本地模型，产出中文标题、一句摘要、方向标签、国家。不联网，不花钱。</li>
+        <li data-en="<b>Show</b> · Items are grouped by country on the globe. Chat runs in two passes: first plan keywords, topic and time window, then write a sentence or two over rows the database actually returned. That is how it avoids inventing numbers."><b>呈现</b> · 按国家坐标聚到地球上。对话走两遍：先让它规划关键词、方向和时窗，再拿库里真命中的稿子让它写两句，所以它编不出数字。</li>
+        <li data-en="<b>Archive</b> · After seven days the body is dropped and a snapshot stays. Weekly reports are assembled on Monday, monthly ones on the 1st."><b>归档</b> · 满七天的稿子压成快照，正文从主表删掉；周一按上一周拼周报，每月 1 号拼月报。</li>
       </ul>
     </div>
   </section>
 
   <section id="install">
     <div class="wrap">
-      <div class="mono">03 — 装起来</div>
-      <h2>Windows 上一条命令</h2>
-      <p class="intro">
+      <div class="mono" data-en="03 — Install">03 — 装起来</div>
+      <h2 data-en="One command on Windows">Windows 上一条命令</h2>
+      <p class="intro" data-en="Ordinary user rights are enough; no Windows service is registered. The script works through Node 24, PostgreSQL (extracted to a portable folder if missing, no admin), the network component used for collecting, the local model runtime, the model file, the database, the web build and the scheduled tasks.">
         普通用户权限就够，不注册 Windows 服务。脚本会依次处理 Node 24、PostgreSQL（缺了就摊一个免安装版，不要管理员）、
         本地模型运行时、模型文件、数据库、前端构建和计划任务。
       </p>
       <pre><code>git clone https://github.com/TTechXXX/global-pulse.git
 cd global-pulse
 powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1</code></pre>
-      <p class="intro" style="margin-top:24px">
+      <p class="intro" style="margin-top:24px" data-en="Then open http://127.0.0.1:3000/. Start, stop and status are ops\start.ps1, ops\stop.ps1 and ops\status.ps1.">
         装完打开 <code>http://127.0.0.1:3000/</code>。启动、停止、看状态分别是
         <code>ops\start.ps1</code>、<code>ops\stop.ps1</code>、<code>ops\status.ps1</code>。
       </p>
@@ -221,33 +192,33 @@ powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1</code></pre>
 
   <section>
     <div class="wrap">
-      <div class="mono">04 — 边界</div>
-      <h2>说清楚它不做什么</h2>
+      <div class="mono" data-en="04 — Limits">04 — 边界</div>
+      <h2 data-en="What it does not do">说清楚它不做什么</h2>
 
       <div class="limits">
         <div>
-          <b>这里没有在线 Demo</b>
-          <p>这个页面只是介绍。系统要跑在你自己的电脑上，没有公共实例可点。</p>
+          <b data-en="No online demo">这里没有在线 Demo</b>
+          <p data-en="This page is just an introduction. The system has to run on your own machine; there is no public instance to click.">这个页面只是介绍。系统要跑在你自己的电脑上，没有公共实例可点。</p>
         </div>
         <div>
-          <b>只有 Windows 一键脚本</b>
-          <p>采集、报告、前端都是跨平台的，但 <code>install-windows.ps1</code> 只覆盖 Windows 10/11；其他系统得照运行手册手动装。</p>
+          <b data-en="Windows-only installer">只有 Windows 一键脚本</b>
+          <p data-en="Collection, reports and the front end are cross-platform, but install-windows.ps1 covers Windows 10/11 only. Linux and macOS follow the manual.">采集、报告、前端都是跨平台的，但 <code>install-windows.ps1</code> 只覆盖 Windows 10/11；其他系统得照运行手册手动装。</p>
         </div>
         <div>
-          <b>正文抓取是短板</b>
-          <p>不少站点只给标题和 RSS 摘要，摘要就会薄一些。想更厚，得给反爬站点加渲染兜底。</p>
+          <b data-en="Thin full text">正文抓取是短板</b>
+          <p data-en="Many sites ship only a title and an RSS summary, so summaries stay short. Thicker summaries need a rendering fallback for anti-bot sites, which is not built.">不少站点只给标题和 RSS 摘要，摘要就会薄一些。想更厚，得给反爬站点加渲染兜底。</p>
         </div>
         <div>
-          <b>9B 模型有上限</b>
-          <p>中文改写和归类够用，长文深度分析偏弱。要更强的，改 <code>.env</code> 里的模型和地址就行。</p>
+          <b data-en="A 9B model has a ceiling">9B 模型有上限</b>
+          <p data-en="Good enough for rewriting and tagging, weak on long-form analysis. Want more? Change the model and endpoint in .env.">中文改写和归类够用，长文深度分析偏弱。要更强的，改 <code>.env</code> 里的模型和地址就行。</p>
         </div>
         <div>
-          <b>方向标签固定八类</b>
-          <p>地缘冲突、政治外交、经济金融、科技AI、能源气候、社会民生、公共卫生、其他。想更细要扩标签表。</p>
+          <b data-en="Eight fixed labels">方向标签固定八类</b>
+          <p data-en="Geopolitics, politics and diplomacy, economy and finance, tech and AI, energy and climate, society, public health, other. More granularity means extending the label table.">地缘冲突、政治外交、经济金融、科技AI、能源气候、社会民生、公共卫生、其他。想更细要扩标签表。</p>
         </div>
         <div>
-          <b>月报要攒够天数</b>
-          <p>月报要求那个月有 28 天以上归档数据，不够就跳过，所以头一个月通常没有内容。</p>
+          <b data-en="Monthly needs data">月报要攒够天数</b>
+          <p data-en="A monthly report needs 28+ days archived in that month, otherwise it is skipped. The first month usually has nothing.">月报要求那个月有 28 天以上归档数据，不够就跳过，所以头一个月通常没有内容。</p>
         </div>
       </div>
     </div>
@@ -257,14 +228,31 @@ powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1</code></pre>
 
 <footer>
   <div class="wrap foot">
-    <div>代码 MIT · 上游 AIHOT 版权归数字生命卡兹克</div>
+    <div data-en="Code MIT · AIHOT engine © 数字生命卡兹克">代码 MIT · 上游 AIHOT 版权归数字生命卡兹克</div>
     <div>
       <a href="https://github.com/TTechXXX/global-pulse">GitHub</a> ·
       <a href="https://github.com/TTechXXX/global-pulse/blob/main/README.md">README</a> ·
-      <a href="https://github.com/TTechXXX/global-pulse/blob/main/docs/运行手册.md">运行手册</a>
+      <a href="https://github.com/TTechXXX/global-pulse/blob/main/docs/运行手册.md" data-en="Ops manual">运行手册</a>
     </div>
   </div>
 </footer>
+
+<script>
+  var btn = document.getElementById('langBtn');
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  nodes.forEach(function (el) { el.setAttribute('data-zh', el.innerHTML); });
+  var lang = 'zh';
+  function apply(l) {
+    lang = l;
+    document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+    nodes.forEach(function (el) {
+      var v = l === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+      if (v !== null) { el.innerHTML = v; }
+    });
+    btn.textContent = l === 'en' ? '中文' : 'EN';
+  }
+  btn.addEventListener('click', function () { apply(lang === 'zh' ? 'en' : 'zh'); });
+</script>
 
 </body>
 </html>
