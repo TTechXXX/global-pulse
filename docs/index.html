@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>环球热点 Global Pulse · 以三维地球为首页的全球新闻热点台</title>
-<meta name="description" content="环球热点是一个跑在自己电脑上的全球新闻热点台：47 个信源走本机梯子抓回来，本地 9B 模型写中文摘要，热点按国家落在三维地球上。七天一归档，周一出自周报，满月出月报。">
+<title>环球热点 Global Pulse · 以三维地球为首页的新闻热点台</title>
+<meta name="description" content="环球热点是一个跑在自己电脑上的新闻热点台：抓取 47 个公开信源，用本地 9B 模型写中文标题和摘要，热点按国家落在三维地球上。七天一归档，周一出自周报，满月出月报。">
 <meta property="og:title" content="环球热点 Global Pulse">
 <meta property="og:description" content="打开就是一颗地球。谁在出事，红点落在哪。">
 <meta property="og:image" content="assets/banner-global-pulse.png">
@@ -45,7 +45,6 @@
     background: var(--red); margin-right: 9px; vertical-align: 1px;
   }
 
-  /* ---- 顶栏 ---- */
   header {
     border-bottom: 1px solid var(--line);
     position: sticky; top: 0; background: rgba(255,255,255,.92);
@@ -59,15 +58,12 @@
   nav a:hover { color: var(--ink); }
   @media (max-width: 720px) { nav { display: none; } }
 
-  /* ---- 首屏 ---- */
   .hero { padding: 88px 0 64px; }
   .hero h1 {
     font-size: clamp(30px, 5.2vw, 54px);
     line-height: 1.18; letter-spacing: -.02em; margin: 22px 0 0; font-weight: 650;
   }
-  .hero p.lead {
-    margin: 22px 0 0; max-width: 660px; font-size: 17px; color: #3b4750;
-  }
+  .hero p.lead { margin: 22px 0 0; max-width: 660px; font-size: 17px; color: #3b4750; }
   .stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
   .stat b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
   .stat span { font-size: 12px; color: var(--muted); }
@@ -82,22 +78,18 @@
   .btn.ghost { border-color: var(--line); color: var(--muted); }
   .btn.ghost:hover { background: var(--soft); color: var(--ink); border-color: var(--line); }
 
-  /* ---- 图片 ---- */
   figure { margin: 0; }
   .shot {
     border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
     background: var(--soft); display: block; width: 100%;
   }
   .shot img { display: block; width: 100%; height: auto; }
-  figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
   .shot.tall img { max-height: 620px; object-fit: cover; object-position: top center; }
+  figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
   section { padding: 72px 0; border-top: 1px solid var(--line); }
   section h2 { font-size: 24px; margin: 10px 0 0; letter-spacing: -.01em; font-weight: 620; }
   section .intro { max-width: 640px; color: #3b4750; margin: 16px 0 0; }
-
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-top: 40px; }
-  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; gap: 28px; } }
 
   ul.plain { list-style: none; padding: 0; margin: 26px 0 0; }
   ul.plain li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
@@ -113,7 +105,6 @@
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--soft); padding: 1px 5px; border-radius: 2px; }
   pre code { background: none; padding: 0; }
 
-  /* ---- 边界 ---- */
   .limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 36px; }
   .limits div { background: #fff; padding: 22px 22px 24px; }
   .limits b { display: block; font-size: 14px; margin-bottom: 6px; }
@@ -148,16 +139,16 @@
 <main>
 
   <div class="wrap hero">
-    <div class="mono"><span class="dot"></span>Global Pulse · 自建全球新闻热点台</div>
+    <div class="mono"><span class="dot"></span>Global Pulse · 自建新闻热点台</div>
     <h1>打开就是一颗地球。<br>谁在出事，红点落在哪。</h1>
     <p class="lead">
-      47 个信源走本机的梯子出门，抓回来的稿子交给本地一个 9B 模型写中文标题和摘要，
-      再按国家聚到三维地球上。七天一归档，周一自动出周报，满月出月报。整套东西跑在你自己的电脑上，
-      除了出门抓信源，没有数据离开这台机器。
+      抓取 47 个公开信源，抓回来的稿子交给本地一个 9B 模型写中文标题和摘要，
+      再按国家聚到三维地球上。七天一归档，周一自动出周报，满月出月报。
+      整套东西跑在你自己的电脑上，稿子和模型都不出这台机器。
     </p>
 
     <div class="stats">
-      <div class="stat"><b>47</b><span>世界主流信源</span></div>
+      <div class="stat"><b>47</b><span>公开信源</span></div>
       <div class="stat"><b>8</b><span>方向标签</span></div>
       <div class="stat"><b>7 天</b><span>数据生命周期</span></div>
       <div class="stat"><b>9B</b><span>本地模型 qwen3.5</span></div>
@@ -177,7 +168,7 @@
       <p class="intro">
         没有侧栏，没有登录框，整页一颗白底地球。左上角一行小字写着库里现在多少条、覆盖多少个国家。
         红点按国家堆，稿子多的国家点更大。拖着能转，滚轮能缩；点开一个国家，右边滑出抽屉，
-        是这个国家这两天的头条，每条后面跟着原文链接。
+        是这个国家这两天的热点，每条后面跟着原文链接。
       </p>
 
       <figure style="margin-top:40px">
@@ -185,33 +176,27 @@
         <figcaption>首页。截图来自作者本机，604 条热点、68 个国家、近 48 小时。</figcaption>
       </figure>
 
-      <div class="grid2">
-        <figure>
-          <a class="shot" href="地球-中国热点流.png"><img src="地球-中国热点流.png" alt="点开中国后的右侧抽屉，逐条列出热点与原文链接"></a>
-          <figcaption>点开一个国家，右边滑出这个国家的热点流，每条带时间、来源、方向、中文标题、摘要和原文链接。</figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="周报示例.png"><img src="周报示例.png" alt="自动生成的周报页面，按方向分节并带引用编号"></a>
-          <figcaption>周一自动生成的周报。条数、国家和链接都由程序从库里拼，模型只写判断，引用处标 <code>[n]</code> 指向原文。</figcaption>
-        </figure>
-      </div>
+      <p class="intro" style="margin-top:34px">
+        右上角四样东西：时间窗（今天 / 近两天 / 本周）、新闻流、对话、齿轮。
+        想换方向直接跟它说，说「今天看金融」，地球和抽屉一起切到金融；说「只看科技」，红点就只剩科技那一片。
+      </p>
     </div>
   </section>
 
   <section id="how">
     <div class="wrap">
       <div class="mono">02 — 怎么工作</div>
-      <h2>四个环节，全在本机</h2>
+      <h2>采集、翻译、呈现，全在本机</h2>
       <p class="intro">
         引擎来自数字生命卡兹克开源的 AIHOT（MIT），采集、精选、聚簇、报告、后台都是它的。
-        这个项目在上面加了三件事：三维地球首页、七天生命周期加自动周报月报、纯本地跑。
+        这个项目在上面加了三件事：三维地球首页、七天生命周期加自动周报月报、模型全本地跑。
       </p>
 
       <ul class="plain">
-        <li><b>出境</b> · 本机 mihomo 内核，节点或订阅写进 <code>tools/vpn/config.yaml</code>。仓库里只放空模板，别人的节点进不来，你的节点也不会被提交上去。</li>
-        <li><b>采集</b> · 47 个源，政府公告、通讯社、公共广播、区域媒体都有，RSS、列表页、JSON 三种都吃。信源清单存在库里，加减源在后台改，不用动代码。</li>
+        <li><b>采集</b> · 47 个源，政府公告、通讯社、公共广播、区域媒体都有，RSS、列表页、JSON 三种都吃。信源清单存在库里，加减源在后台改，不用动代码。抓不到的源跳过，不重试到卡住。</li>
         <li><b>中文处理</b> · 每 8 篇一批交给本地模型，产出中文标题、一句摘要、方向标签、国家。不联网，不花钱。</li>
         <li><b>呈现</b> · 按国家坐标聚到地球上。对话走两遍：先让它规划关键词、方向和时窗，再拿库里真命中的稿子让它写两句，所以它编不出数字。</li>
+        <li><b>归档</b> · 满七天的稿子压成快照，正文从主表删掉；周一按上一周拼周报，每月 1 号拼月报。</li>
       </ul>
     </div>
   </section>
@@ -222,14 +207,14 @@
       <h2>Windows 上一条命令</h2>
       <p class="intro">
         普通用户权限就够，不注册 Windows 服务。脚本会依次处理 Node 24、PostgreSQL（缺了就摊一个免安装版，不要管理员）、
-        mihomo 内核、Ollama、9B 模型、数据库、前端构建和计划任务。
+        本地模型运行时、模型文件、数据库、前端构建和计划任务。
       </p>
       <pre><code>git clone https://github.com/TTechXXX/global-pulse.git
 cd global-pulse
-powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1 -Proxy http://127.0.0.1:7891</code></pre>
+powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1</code></pre>
       <p class="intro" style="margin-top:24px">
-        装完打开 <code>http://127.0.0.1:3000/</code>。剩下唯一要自己动手的，是把节点或订阅填进
-        <code>tools\vpn\config.yaml</code>，再执行 <code>powershell -File ops\start.ps1</code>。
+        装完打开 <code>http://127.0.0.1:3000/</code>。启动、停止、看状态分别是
+        <code>ops\start.ps1</code>、<code>ops\stop.ps1</code>、<code>ops\status.ps1</code>。
       </p>
     </div>
   </section>
@@ -242,7 +227,7 @@ powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1 -Proxy http:
       <div class="limits">
         <div>
           <b>这里没有在线 Demo</b>
-          <p>这个页面只是介绍。系统要连你自己的梯子和本机模型，没有公共实例可点。</p>
+          <p>这个页面只是介绍。系统要跑在你自己的电脑上，没有公共实例可点。</p>
         </div>
         <div>
           <b>只有 Windows 一键脚本</b>

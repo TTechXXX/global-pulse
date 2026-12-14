@@ -7,13 +7,12 @@
   <img src="https://img.shields.io/badge/Node.js-24-176b75?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24">
   <img src="https://img.shields.io/badge/PostgreSQL-17-176b75?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 17">
   <img src="https://img.shields.io/badge/Ollama-qwen3.5%209B-176b75?style=flat-square" alt="Ollama qwen3.5 9B">
-  <img src="https://img.shields.io/badge/mihomo-1.19-176b75?style=flat-square" alt="mihomo">
   <img src="https://img.shields.io/badge/Windows-10%2F11-202a30?style=flat-square" alt="Windows">
 </p>
 
 <p align="center">
   <b>打开就是一颗地球。谁在出事，红点落在哪。</b><br>
-  47 个信源走本机梯子出门，本地 9B 模型写中文，七天一归档，周一出自周报，满月出月报
+  47 个公开信源，本地 9B 模型写中文，七天一归档，周一出自周报，满月出月报
 </p>
 
 <p align="center">
@@ -26,29 +25,23 @@
 
 ## 它长什么样
 
-首页没有信息流，没有侧栏，也没有登录框，整页一颗白底地球。左上角一行小字写着库里现在多少条、覆盖多少个国家。红点按国家堆，稿子多的国家点更大。拖着能转，滚轮能缩，点开一个国家，右边滑出抽屉，是它这两天的头条，每条后面跟着原文链接。
+首页没有信息流，没有侧栏，也没有登录框，整页一颗白底地球。左上角一行小字写着库里现在多少条、覆盖多少个国家。红点按国家堆，稿子多的国家点更大。拖着能转，滚轮能缩，点开一个国家，右边滑出抽屉，是它这两天的热点，每条后面跟着原文链接。
 
 ![地球首页](docs/地球首页.png)
 
-右上角四样东西：时间窗（今天 / 近两天 / 本周）、新闻流、对话、齿轮。想换方向直接跟它说，说「今天看金融」，地球和抽屉一起切到金融；说「只看中东」，红点就剩那一片。
-
-![中国热点流](docs/地球-中国热点流.png)
+右上角四样东西：时间窗（今天 / 近两天 / 本周）、新闻流、对话、齿轮。想换方向直接跟它说，说「今天看金融」，地球和抽屉一起切到金融；说「只看科技」，红点就剩科技那一片。
 
 周报周一早上出，月报每月 1 号出。报告里的条数、国家排名和每一条链接都是程序从库里拼的，模型只写判断和把事串起来，引用处标 `[n]`，点过去是原文。
-
-![周报](docs/周报示例.png)
 
 ## 它是怎么工作的
 
 ```
-47 个信源 ──▶ mihomo 出境 ──▶ 采集入库 ──▶ 本地 qwen3.5:9b 译写 ──▶ 地球红点 / 抽屉 / 对话
-                                                    │
-                                      7 天归档 ──▶ 周一自动周报 ──▶ 月满 28 天出月报
+47 个信源 ──▶ 采集入库 ──▶ 本地 qwen3.5:9b 译写 ──▶ 地球红点 / 抽屉 / 对话
+                          │
+            7 天归档 ──▶ 周一自动周报 ──▶ 月满 28 天出月报
 ```
 
-**出境** 用本机的 mihomo 内核，节点或订阅写进 `tools/vpn/config.yaml`。仓库里只放模板，模板的 `proxies` 是空的，你的节点进不来这个仓库。
-
-**采集** 47 个源，政府公告、通讯社、公共广播、区域媒体都有，RSS、列表页、JSON 三种都吃。清单存在库里，加源减源在后台改，不用动代码。
+**采集** 47 个源，政府公告、通讯社、公共广播、区域媒体都有，RSS、列表页、JSON 三种都吃。清单存在库里，加源减源在后台改，不用动代码。抓不到的源跳过，不会卡住整轮。
 
 **中文处理** 每 8 篇一批交给本地模型，产出中文标题、一句摘要、方向、国家。不联网，不花钱，也不上传。
 
@@ -62,7 +55,7 @@
 - 周报和月报。周报按北京时间的自然周算，周一到下周一；月报要那个月攒够 28 天归档才出，不够就跳过
 - 七天生命周期。满七天的稿子压成快照进 `archive_articles`，正文从主表删掉，库不会一直胖下去
 
-模型、数据库、梯子都在本机。除了出门抓信源，没有数据离开这台机器。
+模型、数据库、采集器都在本机。除了出门抓信源，没有数据离开这台机器。
 
 ## 一条命令装完
 
@@ -71,28 +64,27 @@ Windows 10/11，普通用户权限就够，不注册 Windows 服务：
 ```powershell
 git clone https://github.com/TTechXXX/global-pulse.git
 cd global-pulse
-powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1 -Proxy http://127.0.0.1:7891
+powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1
 ```
 
-脚本按顺序干这九件事，中途不用你点：
+脚本按顺序干这八件事，中途不用你点：
 
 | 步骤 | 做什么 |
 | --- | --- |
 | 1 | 找 Node 24（缺则下 zip 解到 `tools\node`） |
 | 2 | 找 PostgreSQL 17/18（缺则用官方安装包 `--extract-only` 摊出免安装版，不建服务、不要管理员） |
 | 3 | `initdb` + 建库 `globalpulse`（独立端口 5433，只听 127.0.0.1） |
-| 4 | 装 mihomo 内核（官方 release，v1/v2/v3 按 CPU 等级依次试） |
-| 5 | 装 Ollama（`OllamaSetup.exe` 静默安装） |
-| 6 | 备好模型 `qwen3.5:9b`：本机已有模型库直接复用，没有就 `pull`，离线可用 `-ModelPackage 你的.gguf` 导入 |
-| 7 | 生成 `.env`（随机管理员密码、会话密钥） |
-| 8 | `npm ci` + 前端构建 + 数据库迁移 + 写 `ops\paths.ps1` |
-| 9 | 注册计划任务（登录自启、每 30 分钟刷新）→ 启动 → 自检接口 |
+| 4 | 装 Ollama（`OllamaSetup.exe` 静默安装） |
+| 5 | 备好模型 `qwen3.5:9b`：本机已有模型库直接复用，没有就 `pull`，离线可用 `-ModelPackage 你的.gguf` 导入 |
+| 6 | 生成 `.env`（随机管理员密码、会话密钥） |
+| 7 | `npm ci` + 前端构建 + 数据库迁移 + 写 `ops\paths.ps1` |
+| 8 | 注册计划任务（登录自启、每 30 分钟刷新）→ 启动 → 自检接口 |
 
 装完打开 <http://127.0.0.1:3000/>。
 
-剩下唯一要你动手的，是把节点或订阅填进 `tools\vpn\config.yaml`，然后 `powershell -File ops\start.ps1`。这个文件被 `.gitignore` 挡着，谁部署谁填，互不影响。
+启动、停止、看状态分别是 `ops\start.ps1`、`ops\stop.ps1`、`ops\status.ps1`。
 
-想拷到没网的机器上装，把 `node-v24-*.zip`、`postgresql-*.exe`、`mihomo-windows-amd64-*.zip`、`OllamaSetup.exe` 丢进 `deploy\cache\`，脚本先找本地文件，找不到才联网。`deploy\cache\` 同样不进仓库。
+想拷到没网的机器上装，把 `node-v24-*.zip`、`postgresql-*.exe`、`OllamaSetup.exe` 丢进 `deploy\cache\`，脚本先找本地文件，找不到才联网。`deploy\cache\` 同样不进仓库。
 
 其余开关：`-SkipModel`（不拉模型）、`-SkipDownloads`（只认本地包）、`-DataDir D:\gpdata`（数据库和模型放数据盘）、`-NoTasks`（不注册计划任务）、`-SkipInstall`（只体检不装）、`-Force`（重写 `ops\paths.ps1`）。
 
@@ -144,13 +136,10 @@ qwen3.5 默认开着 thinking，走 Ollama 的 `/v1` 时 `chat_template_kwargs.e
 | 键 | 说明 |
 | --- | --- |
 | `DATABASE_URL` | `postgres://postgres@127.0.0.1:5433/globalpulse` |
-| `EGRESS_PROXY_URL` | 采集出口，指向本机 mihomo 的 `7891` |
 | `LLM_BASE_URL` / `LLM_MODEL` | 默认 `http://127.0.0.1:11434/v1` + `qwen3.5:9b`；换更大模型只改这里 |
 | `LLM_EXTRA_JSON` | `{"reasoning_effort":"none"}`，别删 |
 | `ADMIN_PASSWORD` | 后台 `/admin` 的密码，安装时随机生成并打印出来 |
 | `COLLECT_ENABLED` / `MODEL_CALLS_ENABLED` | 总闸，调界面时关掉就不抓不调 |
-
-`tools\vpn\config.yaml` 是唯一跟「你」有关的文件。`proxies` 里直接列节点，或者用 `proxy-providers` 挂订阅，再把 `proxy-groups` 里的 `PROXY` 指过去。模板见 [`tools/vpn/config.example.yaml`](tools/vpn/config.example.yaml)。
 
 ## 目录
 
@@ -161,7 +150,6 @@ modules/        行业模块：信源、精选、聚簇、日报
 scripts/        collect · localize · maintain · report · migrate
 ops/            start · status · stop · refresh（计划任务调它）
 deploy/         install-windows.ps1 一键部署、Caddyfile
-tools/vpn/      mihomo 内核 + 配置模板（真配置不进仓库）
 docs/           运行手册、架构、部署、精选与校准
 ```
 
@@ -169,7 +157,7 @@ docs/           运行手册、架构、部署、精选与校准
 
 ## 它和 AIHOT 的关系
 
-引擎是 [数字生命卡兹克](https://github.com/KKKKhazix/AIHOT) 开源的 AIHOT（MIT），采集、精选、聚簇、报告、后台都是它写的。我在上面加了三件事：三维地球首页，七天生命周期加自动周报月报，纯本地跑（mihomo 出境 + Ollama 9B）。部署也收成了一条命令。
+引擎是 [数字生命卡兹克](https://github.com/KKKKhazix/AIHOT) 开源的 AIHOT（MIT），采集、精选、聚簇、报告、后台都是它写的。我在上面加了三件事：三维地球首页，七天生命周期加自动周报月报，模型全本地跑。部署也收成了一条命令。
 
 ## 说在前面
 
