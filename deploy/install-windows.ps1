@@ -1,4 +1,4 @@
-﻿# 环球热点 / global-pulse —— Windows 一键部署（全含：Node、PostgreSQL、mihomo、Ollama、模型、库、前端、计划任务）
+﻿# 环球热点 / global-pulse —— Windows 一键部署（全含：Node、PostgreSQL、网络组件、Ollama、模型、库、前端、计划任务）
 #
 #   powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1
 #   powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1 -Proxy http://127.0.0.1:7891
@@ -10,7 +10,7 @@
 # 模型：本机已有模型库就直接用；没有就 ollama pull qwen3.5:9b；
 #       或者把 GGUF 放进 deploy\models\ 用 -ModelPackage 指过去（离线）。
 #
-# 私有节点不写进仓库：tools\vpn\config.yaml 由 config.example.yaml 复制而来，proxies 留空，谁用谁填。
+# 私有配置不写进仓库：tools\vpn\config.yaml 由模板生成，留空，谁用谁填。
 param(
   [string]$Root = "",
   [string]$DataDir = "",
@@ -185,7 +185,7 @@ $exists = & "$PgBin\psql.exe" -h 127.0.0.1 -p $PgPort -U $PgUser -d postgres -t 
 if ($exists -ne "1") { & "$PgBin\createdb.exe" -h 127.0.0.1 -p $PgPort -U $PgUser $PgDb; Say "  已建库 $PgDb" } else { Say "  库 $PgDb 已存在" }
 
 # --------------------------------------------------------------- 4. mihomo
-Say "== 4/9 mihomo（梯子内核） =="
+Say "== 4/9 网络组件 =="
 $Mihomo = Join-Path $VpnHome "mihomo.exe"
 if (-not (Test-Path -LiteralPath $Mihomo)) {
   $zip = Find-Local "mihomo-windows-amd64*.zip"
@@ -201,12 +201,12 @@ if (-not (Test-Path -LiteralPath $Mihomo)) {
     if ($exe -and $exe.FullName -ne $Mihomo) { Move-Item -LiteralPath $exe.FullName -Destination $Mihomo -Force }
   }
 }
-if (Test-Path -LiteralPath $Mihomo) { Say "  $Mihomo" } else { Say "  [警告] 没有 mihomo.exe，境外信源会直连" }
+if (Test-Path -LiteralPath $Mihomo) { Say "  $Mihomo" } else { Say "  [警告] 没有网络组件，部分信源可能抓不到" }
 
 $vpnConfig = Join-Path $VpnHome "config.yaml"
 if (-not (Test-Path -LiteralPath $vpnConfig)) {
   Copy-Item -LiteralPath (Join-Path $VpnHome "config.example.yaml") -Destination $vpnConfig
-  Say "  已用模板生成 config.yaml（proxies 为空，节点自己填：谁用谁填，不进 Git）"
+  Say "  已用模板生成 config.yaml（留空，谁用谁填，不进 Git）"
 }
 
 # --------------------------------------------------------------- 5. Ollama
@@ -284,7 +284,7 @@ API_PORT=3001
 ADMIN_PASSWORD=$adminPwd
 AIHOT_DATA_DIR=$DataDir\data
 
-# 采集出口：本机 mihomo，节点写在 tools\vpn\config.yaml（不进 Git）
+# 采集出口（可选）：配置写在 tools\vpn\config.yaml（不进 Git）
 EGRESS_PROXY_URL=http://127.0.0.1:7891
 EGRESS_MODE=auto
 COLLECT_ENABLED=true
@@ -384,4 +384,4 @@ Say "装完了。"
 Say "  首页（地球）：http://127.0.0.1:3000/"
 Say "  周报月报：    http://127.0.0.1:3000/reports"
 Say "  状态：        powershell -File ops\status.ps1"
-Say "唯一要你自己做的：打开 tools\vpn\config.yaml，把节点或订阅填进 proxies / proxy-providers（这个文件不会进 Git）。"
+Say "如果你的网络访问不了部分信源，打开 tools\vpn\config.yaml 按模板填好出口（这个文件不会进 Git）。"

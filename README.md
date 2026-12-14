@@ -67,18 +67,19 @@ cd global-pulse
 powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1
 ```
 
-脚本按顺序干这八件事，中途不用你点：
+脚本按顺序干这九件事，中途不用你点：
 
 | 步骤 | 做什么 |
 | --- | --- |
 | 1 | 找 Node 24（缺则下 zip 解到 `tools\node`） |
 | 2 | 找 PostgreSQL 17/18（缺则用官方安装包 `--extract-only` 摊出免安装版，不建服务、不要管理员） |
 | 3 | `initdb` + 建库 `globalpulse`（独立端口 5433，只听 127.0.0.1） |
-| 4 | 装 Ollama（`OllamaSetup.exe` 静默安装） |
-| 5 | 备好模型 `qwen3.5:9b`：本机已有模型库直接复用，没有就 `pull`，离线可用 `-ModelPackage 你的.gguf` 导入 |
-| 6 | 生成 `.env`（随机管理员密码、会话密钥） |
-| 7 | `npm ci` + 前端构建 + 数据库迁移 + 写 `ops\paths.ps1` |
-| 8 | 注册计划任务（登录自启、每 30 分钟刷新）→ 启动 → 自检接口 |
+| 4 | 备好采集用的网络组件（官方 release，按 CPU 等级依次试） |
+| 5 | 装 Ollama（`OllamaSetup.exe` 静默安装） |
+| 6 | 备好模型 `qwen3.5:9b`：本机已有模型库直接复用，没有就 `pull`，离线可用 `-ModelPackage 你的.gguf` 导入 |
+| 7 | 生成 `.env`（随机管理员密码、会话密钥） |
+| 8 | `npm ci` + 前端构建 + 数据库迁移 + 写 `ops\paths.ps1` |
+| 9 | 注册计划任务（登录自启、每 30 分钟刷新）→ 启动 → 自检接口 |
 
 装完打开 <http://127.0.0.1:3000/>。
 

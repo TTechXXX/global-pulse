@@ -108,4 +108,4 @@ cd ..\..\global-pulse; npm run typecheck
 - **Windows 上 `kill("SIGTERM")` 等于直接终止进程**：`*-shutdown.test.ts` 这类用例永远等不到子进程的停机回调，跑 `npm test` 会卡 120 秒。要跑完整测试请用 Linux/CI 或 Docker。
 - **`TEMP` 指向 `C:\Users\ADMINI~1\...`（8.3 短路径）时 `pg_dump` 无法写文件**，备份测试会全红。跑测试前把 `TEMP`/`TMP` 指到普通长路径。
 - **`npm` 不在 PATH**：本机用的是上表里的 `npm.cmd` shim；不加 PATH 就用 `node <npm 路径>\bin\npm-cli.js run …`。
-- **Node 不读 Windows 系统代理**，所以采集必须显式设 `EGRESS_PROXY_URL`，即使系统代理已经开着。
+- **Node 不读系统里设的代理**，采集要显式设 `EGRESS_PROXY_URL`，即使系统那边已经开着。

@@ -1,6 +1,6 @@
 # 信源实测记录
 
-`industry/sources.json` 里的每一条 RSS 都用 `scripts/verify-sources.ts` 实测过：同一套采集 UA、同一个出口（`EGRESS_PROXY_URL`，本地 mihomo 混合端口 7891）、40 秒超时、并发 3、失败自动重试一次。
+`industry/sources.json` 里的每一条 RSS 都用 `scripts/verify-sources.ts` 实测过：同一套采集 UA、同一个出口（`EGRESS_PROXY_URL`）、40 秒超时、并发 3、失败自动重试一次。
 
 实测时间：2026-11-14；结果：47 / 47 通过，失败 0。
 
@@ -68,4 +68,4 @@ EGRESS_PROXY_URL=http://127.0.0.1:7891 node scripts/verify-sources.ts --timeout 
 - **WHO（`rss-who-news`）**：83 条、最新 2026-10-10，属于发布频率低的机构源，不是抓取失败。
 - **并发下的瞬时失败**：并发 4 时曾出现同一条源这一轮 `fetch failed`、下一轮成功（DNS-over-HTTPS 与 CONNECT 都走代理）。脚本因此改为并发 3 + 一次重试，HTTP 状态码错误不重试。
 - **没有 RSS 的重要来源**：路透社、美联社、法新社、塔斯社、中国外交部、IMF、世界银行、NATO 新闻室目前都没有可用的公开 RSS（实测 403/404/超时）。要覆盖它们，用 `web_list` 或 `json_list` 加选择器，在后台“试抓”里调。
-- **本机网络**：这台机器直连时 BBC、卫报、NYT、半岛、SCMP、DW 等全部超时，必须走代理；部署到能直连的机房时可以在 `.env` 里去掉 `EGRESS_PROXY_URL`。
+- **本机网络**：直连时 BBC、卫报、NYT、半岛、SCMP、DW 等全部超时，要设 `EGRESS_PROXY_URL`；部署到能直连的机房时可以把它去掉。
