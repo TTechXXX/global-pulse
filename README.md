@@ -30,7 +30,7 @@
 
 它只抓 47 个我挑过的源，不做推荐算法，没有账号体系。中文标题和摘要由一个 9B 的小模型在本地生成，稿子不出这台机器。
 
-范围上有取舍：能拿到的是公开信源，不是全网；能写清的是「哪儿出了什么事」，不是深度分析。要更深的判断，这活儿得交给更大的模型，或者人。
+范围上有取舍。它只覆盖这 47 个源，抓不到全网。它能说清哪儿出了事；为什么重要，它给不出判断，那得更大的模型或者人来。要更细的方向、更厚的摘要，都得另外做。
 
 ## 长什么样
 
@@ -83,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File deploy\install-windows.ps1
 
 快照只留标题、中文标题、一句摘要、方向、国家、原文链接，正文和图片不归档。报告存在 `pulse_reports` 里，`kind + period_start` 唯一，同一期重算就是覆盖，页面在 `/reports`。
 
-报告里的条数、国家排名和每一条链接都由程序从库里拼。模型只写判断和把事串起来，引用处标 `[n]` 指回原文。这是故意的：数字和链接不交给模型，它就没机会编。
+报告里的条数、国家排名和每一条链接都由程序从库里拼。模型只写判断和把事串起来，引用处标 `[n]` 指回原文。数字和链接不进模型，它就没有编造的机会。
 
 想手动补一期：
 
@@ -95,7 +95,7 @@ node --env-file=.env scripts\maintain.ts --dry      # 只报数，不动数据
 
 ## 小模型怎么调
 
-9B 的模型不是不能干活，是要按它的脾气喂。踩过的几处：
+9B 的模型要按它的脾气喂。踩过这几处：
 
 qwen3.5 默认开着 thinking。走 Ollama 的 `/v1` 时 `chat_template_kwargs.enable_thinking=false` 不生效，token 全烧在 reasoning 里，`content` 回来是空的。得发 `reasoning_effort: "none"`，`.env` 里的 `LLM_EXTRA_JSON` 就是干这个的。
 
@@ -164,9 +164,9 @@ docs/           运行手册、架构、部署、精选与校准
 
 A news desk that runs on your own machine. The home page is not a list, it is a globe: each country gets a red dot, sized by how many stories it has. Click a country and a drawer slides out with that country's latest items, each carrying a link to the source.
 
-It reads 47 hand-picked public feeds. No recommender, no accounts. Chinese titles and one-line summaries are written by a 9B model running on the same box; nothing leaves it.
+It reads 47 hand-picked public feeds. No recommender, no accounts. Chinese titles and one-line summaries are written by a 9B model on the same box, and nothing leaves it.
 
-What it is not: a crawler of the whole internet, or an analyst. It tells you where something happened, not why it matters.
+It does not crawl the whole internet. Those 47 feeds are what you get. It tells you where something happened; why it matters is not something it can judge.
 
 **Install (Windows 10/11, no admin rights):**
 

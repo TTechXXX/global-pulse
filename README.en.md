@@ -20,7 +20,7 @@ A news desk that runs on your own machine. The home page is not a list, it is a 
 
 It reads 47 hand-picked public feeds. No recommender, no accounts. Chinese titles and one-line summaries are written by a 9B model on the same box, and nothing leaves it.
 
-There are trade-offs here. What you get is public feeds, not the whole internet. What it writes is "something happened here", not why it matters. Deeper judgement needs a bigger model, or a person.
+There are trade-offs here. Those 47 feeds are all you get; it does not crawl the open web. It can tell you where something happened. Why it matters needs a bigger model, or a person.
 
 <h2 id="what-it-looks-like">What it looks like</h2>
 
