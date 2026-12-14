@@ -90,7 +90,7 @@
   }
   .shot img { display: block; width: 100%; height: auto; }
   figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
-  .banner { display: block; width: 100%; margin: 8px 0 0; }
+  .shot.tall img { max-height: 620px; object-fit: cover; object-position: top center; }
 
   section { padding: 72px 0; border-top: 1px solid var(--line); }
   section h2 { font-size: 24px; margin: 10px 0 0; letter-spacing: -.01em; font-weight: 620; }
@@ -170,10 +170,6 @@
     </div>
   </div>
 
-  <div class="wrap">
-    <img class="banner" src="assets/banner-global-pulse.png" alt="环球热点：白底三维地球，各国热点显示为红点">
-  </div>
-
   <section id="look">
     <div class="wrap">
       <div class="mono">01 — 它长什么样</div>
@@ -185,7 +181,7 @@
       </p>
 
       <figure style="margin-top:40px">
-        <a class="shot" href="地球首页.png"><img src="地球首页.png" alt="环球热点首页：白底三维地球，红点落在各个国家"></a>
+        <a class="shot tall" href="地球首页.png"><img src="地球首页.png" alt="环球热点首页：白底三维地球，红点落在各个国家"></a>
         <figcaption>首页。截图来自作者本机，604 条热点、68 个国家、近 48 小时。</figcaption>
       </figure>
 
